@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LP TOP50 for ぎいちゃん</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap');
+  :root {
+    --bg: #faf7f5;
+    --card: #ffffff;
+    --card-hover: #fff8f5;
+    --pink: #e8a0bf;
+    --pink-light: #fce4ec;
+    --pink-dark: #c2185b;
+    --lavender: #b39ddb;
+    --lavender-light: #ede7f6;
+    --mint: #80cbc4;
+    --mint-light: #e0f2f1;
+    --peach: #ffab91;
+    --peach-light: #fbe9e7;
+    --text: #3e2723;
+    --text-sub: #8d6e63;
+    --border: #f0e6e0;
+    --gold: #ffb300;
+    --silver: #90a4ae;
+    --bronze: #a1887f;
+    --shadow: 0 2px 16px rgba(188,143,143,0.12);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Zen Maru Gothic', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+    line-height: 1.8;
+    padding: 0;
+  }
+
+  /* ---- HERO ---- */
+  .hero {
+    background: linear-gradient(135deg, #fce4ec 0%, #f3e5f5 40%, #e8eaf6 70%, #e0f7fa 100%);
+    padding: 48px 24px 36px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(255,171,145,0.3), transparent 70%);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 160px; height: 160px;
+    background: radial-gradient(circle, rgba(179,157,219,0.3), transparent 70%);
+    border-radius: 50%;
+  }
+  .hero h1 {
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--pink-dark);
+    margin-bottom: 8px;
+    position: relative;
+  }
+  .hero .for-you {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--pink), var(--lavender));
+    color: #fff;
+    padding: 4px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .hero .subtitle {
+    color: var(--text-sub);
+    font-size: 13px;
+    max-width: 560px;
+    margin: 0 auto 16px;
+    position: relative;
+  }
+  .hero .purpose {
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(232,160,191,0.3);
+    border-radius: 16px;
+    padding: 14px 18px;
+    max-width: 560px;
+    margin: 0 auto;
+    text-align: left;
+    font-size: 12px;
+    position: relative;
+  }
+  .hero .purpose strong { color: var(--pink-dark); }
+
+  /* ---- FILTER ---- */
+  .filter-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(250,247,245,0.92);
+    backdrop-filter: blur(12px);
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .filter-btn {
+    background: #fff;
+    border: 1.5px solid var(--border);
+    color: var(--text-sub);
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-family: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.25s;
+  }
+  .filter-btn:hover { border-color: var(--pink); color: var(--pink-dark); }
+  .filter-btn.active {
+    background: linear-gradient(135deg, var(--pink), var(--lavender));
+    color: #fff;
+    border-color: transparent;
+  }
+
+  /* ---- CONTAINER ---- */
+  .container {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 20px 16px;
+  }
+  .section-title {
+    font-size: 16px;
+    font-weight: 900;
+    margin: 28px 0 14px;
+    padding: 8px 14px;
+    background: linear-gradient(90deg, var(--pink-light), transparent);
+    border-radius: 10px;
+    color: var(--pink-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title .emoji { font-size: 20px; }
+
+  /* ---- LP CARD ---- */
+  .lp-card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 14px;
+    transition: all 0.25s;
+    text-decoration: none;
+    display: block;
+    color: inherit;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .lp-card:hover {
+    border-color: var(--pink);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(188,143,143,0.18);
+  }
+  .lp-card-inner {
+    display: flex;
+    gap: 0;
+  }
+
+  /* Preview thumbnail */
+  .lp-preview {
+    width: 220px;
+    min-width: 220px;
+    height: 160px;
+    background: var(--lavender-light);
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .lp-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: opacity 0.3s;
+  }
+  .lp-preview .placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    background: linear-gradient(135deg, var(--mint-light), var(--lavender-light));
+  }
+  .lp-preview .preview-badge {
+    position: absolute;
+    bottom: 6px;
+    right: 6px;
+    background: rgba(0,0,0,0.5);
+    color: #fff;
+    font-size: 9px;
+    padding: 2px 6px;
+    border-radius: 8px;
+    backdrop-filter: blur(4px);
+  }
+
+  /* Card content */
+  .lp-content {
+    padding: 14px 16px;
+    flex: 1;
+    min-width: 0;
+  }
+  .lp-content .top-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .rank {
+    font-size: 18px;
+    font-weight: 900;
+    min-width: 28px;
+    text-align: center;
+    line-height: 1;
+  }
+  .rank.gold { color: var(--gold); }
+  .rank.silver { color: var(--silver); }
+  .rank.bronze { color: var(--bronze); }
+  .lp-name {
+    font-size: 14px;
+    font-weight: 700;
+    flex: 1;
+    line-height: 1.3;
+  }
+  .cost-badge {
+    background: var(--peach-light);
+    color: #d84315;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .lp-meta {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin: 5px 0;
+  }
+  .tag {
+    padding: 1px 7px;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 500;
+  }
+  .tag.genre { background: var(--pink-light); color: var(--pink-dark); }
+  .tag.type { background: var(--lavender-light); color: #5e35b1; }
+  .tag.info { background: var(--mint-light); color: #00695c; }
+  .lp-reason {
+    color: var(--text-sub);
+    font-size: 12px;
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px dashed var(--border);
+    line-height: 1.6;
+  }
+  .lp-reason strong { color: var(--text); font-weight: 700; }
+  .lp-url-row {
+    margin-top: 4px;
+    font-size: 10px;
+    color: var(--lavender);
+    word-break: break-all;
+    opacity: 0.8;
+  }
+
+  /* ---- TIPS ---- */
+  .tips-section {
+    background: linear-gradient(135deg, var(--mint-light), var(--lavender-light), var(--pink-light));
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    padding: 24px;
+    margin-top: 32px;
+    box-shadow: var(--shadow);
+  }
+  .tips-section h2 {
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--pink-dark);
+    margin-bottom: 14px;
+  }
+  .tip-item {
+    background: rgba(255,255,255,0.6);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+  .tip-item h3 {
+    font-size: 13px;
+    color: #5e35b1;
+    margin-bottom: 4px;
+    font-weight: 700;
+  }
+  .tip-item p {
+    font-size: 12px;
+    color: var(--text-sub);
+    line-height: 1.6;
+  }
+
+  /* ---- FOOTER ---- */
+  .footer {
+    text-align: center;
+    padding: 32px 24px;
+    font-size: 11px;
+    color: var(--text-sub);
+  }
+  .footer .love {
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--pink);
+  }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 640px) {
+    .hero { padding: 32px 16px 24px; }
+    .hero h1 { font-size: 20px; }
+    .lp-card-inner { flex-direction: column; }
+    .lp-preview { width: 100%; min-width: 100%; height: 180px; }
+    .lp-content { padding: 12px 14px; }
+    .container { padding: 16px 12px; }
+  }
+
+  /* ---- MODAL ---- */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(4px);
+  }
+  .modal-overlay.active { display: flex; }
+  .modal-content {
+    background: #fff;
+    border-radius: 20px;
+    max-width: 900px;
+    width: 100%;
+    max-height: 85vh;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    position: relative;
+  }
+  .modal-close {
+    position: absolute;
+    top: 12px; right: 12px;
+    width: 32px; height: 32px;
+    background: rgba(0,0,0,0.1);
+    border: none;
+    border-radius: 50%;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: background 0.2s;
+  }
+  .modal-close:hover { background: rgba(0,0,0,0.2); }
+  .modal-iframe {
+    width: 100%;
+    height: 75vh;
+    border: none;
+  }
+  .modal-header {
+    padding: 12px 48px 12px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .modal-header .name {
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .modal-header .open-link {
+    font-size: 11px;
+    color: var(--lavender);
+    text-decoration: none;
+    margin-left: auto;
+    padding: 4px 10px;
+    border: 1px solid var(--lavender);
+    border-radius: 12px;
+    transition: all 0.2s;
+  }
+  .modal-header .open-link:hover {
+    background: var(--lavender);
+    color: #fff;
+  }
+  /* ---- AUTH SCREEN ---- */
+  #auth-screen {
+    position: fixed; inset: 0; z-index: 99999;
+    background: linear-gradient(135deg, #fce4ec 0%, #f3e5f5 40%, #e8eaf6 70%, #e0f7fa 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Zen Maru Gothic', sans-serif;
+  }
+  .auth-box {
+    background: #fff;
+    border-radius: 24px;
+    padding: 48px 40px;
+    text-align: center;
+    box-shadow: 0 8px 40px rgba(188,143,143,0.18);
+    max-width: 380px;
+    width: 90%;
+  }
+  .auth-box .auth-emoji { font-size: 56px; margin-bottom: 16px; }
+  .auth-box h2 { font-size: 1.3rem; color: #3e2723; margin-bottom: 8px; }
+  .auth-box p { font-size: 0.85rem; color: #8d6e63; margin-bottom: 24px; }
+  .auth-box input {
+    width: 100%; padding: 14px 18px;
+    border: 2px solid #f0e6e0; border-radius: 14px;
+    font-size: 1rem; font-family: inherit;
+    text-align: center; outline: none;
+    transition: border-color 0.3s;
+  }
+  .auth-box input:focus { border-color: #e8a0bf; }
+  .auth-box button {
+    margin-top: 16px; width: 100%; padding: 14px;
+    background: linear-gradient(135deg, #e8a0bf, #b39ddb);
+    color: #fff; border: none; border-radius: 14px;
+    font-size: 1rem; font-weight: 700; font-family: inherit;
+    cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .auth-box button:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(232,160,191,0.4); }
+  .auth-error { color: #c2185b; font-size: 0.8rem; margin-top: 10px; display: none; }
+  #main-content { display: none; }
+</style>
+</head>
+<body>
+
+<div id="auth-screen">
+  <div class="auth-box">
+    <div class="auth-emoji">🎀</div>
+    <h2>パスワードを入力してね</h2>
+    <p>パクさんから届いたパスワードを入力！</p>
+    <input type="password" id="auth-input" placeholder="パスワード" autofocus
+      onkeydown="if(event.key==='Enter')checkAuth()">
+    <button onclick="checkAuth()">ひらく ✨</button>
+    <div class="auth-error" id="auth-error">パスワードが違うよ 🥺</div>
+  </div>
+</div>
+<script>
+function checkAuth(){
+  var p=document.getElementById('auth-input').value;
+  if(p==='gii2026'){
+    document.getElementById('auth-screen').style.display='none';
+    document.getElementById('main-content').style.display='block';
+  } else {
+    document.getElementById('auth-error').style.display='block';
+    document.getElementById('auth-input').value='';
+    document.getElementById('auth-input').focus();
+  }
+}
+</script>
+
+<div id="main-content">
+<div class="hero">
+  <div class="for-you">for ぎいちゃん</div>
+  <h1>人材LP TOP50 デザイン参考集</h1>
+  <p class="subtitle">DPro広告費データ（直近30日）から厳選した、人材・キャリア・スクール系の売れてるLP集。<br>テキスト多めセクションのデザインに悩んだら、ここから盗もう！</p>
+  <div class="purpose">
+    <strong>見るポイント:</strong> 見出しの階層 / テキスト量と余白のバランス / 箇条書きの使い方 / CTAの挟み方 / 背景色の切り替え<br>
+    <strong>使い方:</strong> カードをクリック → プレビューが開く → 「別タブで開く」で実サイトへ
+  </div>
+</div>
+
+<div class="filter-bar">
+  <button class="filter-btn active" onclick="filterAll()">ALL</button>
+  <button class="filter-btn" onclick="filterTag('転職')">転職</button>
+  <button class="filter-btn" onclick="filterTag('求人')">求人</button>
+  <button class="filter-btn" onclick="filterTag('スクール')">スクール</button>
+  <button class="filter-btn" onclick="filterTag('フリーランス')">フリーランス</button>
+  <button class="filter-btn" onclick="filterTag('記事LP')">記事LP</button>
+  <button class="filter-btn" onclick="filterTag('アンケートLP')">アンケートLP</button>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()">&#10005;</button>
+    <div class="modal-header">
+      <span class="name" id="modal-name"></span>
+      <a class="open-link" id="modal-link" href="#" target="_blank">別タブで開く &#8599;</a>
+    </div>
+    <iframe class="modal-iframe" id="modal-iframe" src="about:blank"></iframe>
+  </div>
+</div>
+
+<div class="container">
+
+<h2 class="section-title"><span class="emoji">&#127942;</span> TOP 3 — 売れてるLP = デザインの答え</h2>
+
+<div class="lp-card" data-tags="転職" data-url="https://www.r-agent.com/registration/" data-name="リクルートエージェント（登録LP）" onclick="openPreview(this)">
+  <div class="lp-card-inner">
+    <div class="lp-preview">
+      <img src="https://image.thum.io/get/width/440/crop/320/https://www.r-agent.com/registration/" loading="lazy" onerror="this.style.display='none'">
+      <div class="placeholder">&#128188;</div>
+      <span class="preview-badge">LIVE Preview</span>
+    </div>
+    <div class="lp-content">
+      <div class="top-row">
+        <span class="rank gold">1</span>
+        <span class="lp-name">リクルートエージェント（登録LP）</span>
+        <span class="cost-badge">43,240万円/月</span>
+      </div>
+      <div class="lp-meta">
+        <span class="tag genre">転職・就職支援</span>
+        <span class="tag info">広告9本</span>
+        <span class="tag type">株式会社リクルート</span>
+      </div>
+      <div class="lp-reason">
+        <strong>ここを見て:</strong> 月4.3億円投下の最強LP。テキスト情報量と余白のバランスが絶妙。大量テキストを「安心させる」設計。フォーム直結型の情報設計が参考になるよ！
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="lp-card" data-tags="転職 求人" data-url="https://www.green-japan.com/landing_pages/creatives" data-name="Green（クリエイティブ職向けLP）" onclick="openPreview(this)">
+  <div class="lp-card-inner">
+    <div class="lp-preview">
+      <img src="https://image.thum.io/get/width/440/crop/320/https://www.green-japan.com/landing_pages/creatives" loading="lazy" onerror="this.style.display='none'">
+      <div class="placeholder">&#128187;</div>
+      <span class="preview-badge">LIVE Preview</span>
+    </div>
+    <div class="lp-content">
+      <div class="top-row">
+        <span class="rank silver">2</span>
+        <span class="lp-name">Green（クリエイティブ職向けLP）</span>
+        <span class="cost-badge">15,050万円/月</span>
+      </div>
+      <div class="lp-meta">
+        <span class="tag genre">転職・就職支援</span>
+        <span class="tag info">広告11本</span>
+      </div>
+      <div class="lp-reason">
+        <strong>ここを見て:</strong> クリエイティブ職向けでデザイン品質が高い！見出し設計・カード型レイアウト・背景色の使い分けが特に参考になる。
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="lp-card" data-tags="スクール" data-url="https://liginc.co.jp/studioueno" data-name="デジタルハリウッド STUDIO by LIG" onclick="openPreview(this)">
+  <div class="lp-card-inner">
+    <div class="lp-preview">
+      <img src="https://image.thum.io/get/width/440/crop/320/https://liginc.co.jp/studioueno" loading="lazy" onerror="this.style.display='none'">
+      <div class="placeholder">&#127891;</div>
+      <span class="preview-badge">LIVE Preview</span>
+    </div>
+    <div class="lp-content">
+      <div class="top-row">
+        <span class="rank bronze">3</span>
+        <span class="lp-name">デジタルハリウッド STUDIO by LIG</span>
+        <span class="cost-badge">7,910万円/月</span>
+      </div>
+      <div class="lp-meta">
+        <span class="tag genre">スクール</span>
+        <span class="tag info">広告16本</span>
+      </div>
+      <div class="lp-reason">
+        <strong>ここを見て:</strong> LIG制作。テキスト量多いのにおしゃれ！「文字が多くても読みたくなるデザイン」の教科書。カリキュラム説明の情報設計が最高。
+      </div>
+    </div>
+  </div>
+</div>
+
+<h2 class="section-title"><span class="emoji">&#10024;</span> 4〜15位 — テキストデザインの宝庫</h2>
+
+<div class="lp-card" data-tags="求人" data-url="https://jp.indeed.com/cm/iimirai" data-name="Indeed" onclick="openPreview(this)">
+  <div class="lp-card-inner">
+    <div class="lp-preview"><img src="https://image.thum.io/get/width/440/crop/320/https://jp.indeed.com/cm/iimirai" loading="lazy" onerror="this.style.display='none'"><div class="placeholder">&#127758;</div></div>
+    <div class="lp-content">
+      <div class="top-row"><span class="rank">4</span><span class="lp-name">Indeed（いい未来キャンペーンLP）</span><span class="cost-badge">7,681万円/月</span></div>
+      <div class="lp-meta"><span class="tag genre">求人</span><span class="tag info">広告8本</span></div>
+      <div class="lp-reason"><strong>ここを見て:</strong> グローバル基準のUI。テキスト量をアイコン+短文で処理するパターンの手本。余白の取り方が大胆！</div>
+    </div>
+  </div>
+</div>
+
+<div class="lp-card" data-tags="求人" data-url="https://townwork.net" data-name="タウンワーク" onclick="openPreview(this)">
+  <div class="lp-card-inner">
+    <div class="lp-preview"><img src="https://image.thum.io/get/width/440/crop/320/https://townwork.net" loading="lazy" onerror="this.style.display='none'"><div class="placeholder">&#128221;</div></div>
+    <div class="lp-content">
+      <div class="top-row"><span class="rank">5</span><span class="lp-name">タウンワーク</span><span class="cost-badge">6,916万円/月</span></div>
+      <div class="lp-meta"><span class="tag genre">求人</span><span class="tag info">広告4本</span></div>
+      <div class="lp-reason"><strong>ここを見て:</strong> 大量の求人情報をカテゴリ×カードUIで整理。情報過多にならないフィルタリングUXが参考になる。</div>
+    </div>
+  </div>
+</div>
+
+<div class="lp-card" data-tags="転職 求人" data-url="https://www.green-japan.com/landing_pages/movie" data-name="Green（動画LP）" onclick="openPreview(this)">
+  <div class="lp-card-inner">
+    <div class="lp-preview"><img src="https://image.thum.io/get/width/440/crop/320/https://www.green-japan.com/landing_pages/movie" loading="lazy" onerror="this.style.display='none'"><div class="placeholder">&#127916;</div></div>
+    <div class="lp-content">
+      <div class="top-row"><span class="rank">6</span><span class="lp-name">Green（動画LP）</span><span class="cost-badge">4,278万円/月</span></div>
+      <div class="lp-meta"><span class="tag genre">求人</span><span class="tag info">広告3本</span></div>
+      <div class="lp-reason"><strong>ここを見て:</strong> 動画+テキストのハイブリッド。テキストを動画で補完する構成。文字量を減らしつつ情報を伝える手法。</div>
+    </div>
+  </div>
+</div>
+
+<div class="lp-card" data-tags="転職" data-url="https://career-town.net/lp/yups-worklifebalance" data-name="キャリアタウン" onclick="openPreview(this)">
+  <div class="lp-card-inner">
+    <div class="lp-preview"><img src="https://image.thum.io/get/width/440/crop/320/https://career-town.net/lp/yups-worklifebalance" loading="lazy" onerror="this.style.display='none'"><div class="placeholder">&#9889;</div></div>
+    <div class="lp-content">
+      <div class="top-row"><span class="rank">7</span><span class="lp-name">キャリアタウン</span><span class="cost-badge">2,560万円/月</span></div>
+      <div class="lp-meta"><span class="tag genre">転職</span><span class="tag info">広告2本</span><span class="tag type">キュービック</span></div>
+      <div class="lp-reason"><strong>ここを見て:</strong> テキスト多めコンテンツをセクション分割+アイコンで読みやすく処理。比較表・チェックリストの見せ方が上手い！</div>
+    </div>
+  </div>
+</div>
+
+<div class="lp-card" data-tags="転職" data-url="https://www.bizreach.jp/entry/income-estimation/" data-name="ビズリーチ" onclick="openPreview(this)">
+  <div class="lp-card-inner">
+    <div class="lp-preview"><img src="https://image.thum.io/get/width/440/crop/320/https://www.bizreach.jp/entry/income-estimation/" loading="lazy" onerror="this.style.display='none'"><div class="placeholder">&#128176;</div></div>
+    <div class="lp-content">
+      <div class="top-row"><span class="rank">8</span><span class="lp-name">ビズリーチ（年収査定LP）</span><span class="cost-badge">1,991万円/月</span></div>
+      <div class="lp-meta"><span class="tag genre">転職</span><span class="tag info">広告2本</span></div>
+      <div class="lp-reason"><strong>ここを見て:</strong> 年収査定ツールで「読む」→「体験する」に変換。テキストの間にインタラクティブ要素を挟む設計！</div>
+    </div>
+  </div>
+</div>
+
+<div class="lp-card" data-tags="転職" data-url="https://www.r-agent.com/" data-name="リクルートエージェント（メインLP）" onclick="openPreview(this)">
+  <div class="lp-card-inner">
+    <div class="lp-preview"><img src="https://image.thum.io/get/width/440/crop/320/https://www.r-agent.com/" loading="lazy" onerror="this.style.display='none'"><div class="placeholder">&#128188;</div></div>
+    <div class="lp-content">
+      <div class="top-row"><span class="rank">9</span><span class="lp-name">リクルートエージェント（メインLP）</span><span class="cost-badge">18,865万円/月</span></div>
+      <div class="lp-meta"><span class="tag genre">転職</span><span class="tag info">広告10本</span></div>
+      <div class="lp-reason"><strong>ここを見て:</strong> テキスト多めLPの王道。数字の強調・ステップ表示・FAQ折りたたみで読みやすさを確保するパターン集。</div>
+    </div>
+  </div>
+</div>
+
+<div class="lp-card" data-tags="フリーランス" data-url="https://sonomama-influencer.net/lp17/c/fd/" data-name="SONOMAMA" onclick="openPreview(this)">
+  <div class="lp-card-inner">
+    <div class="lp-preview"><img src="https://image.thum.io/get/width/440/crop/320/https://sonomama-influencer.net/lp17/c/fd/" loading="lazy" onerror="this.style.display='none'"><div class="placeholder">&#128248;</div></div>
+    <div class="lp-content">
+      <div class="top-row"><span class="rank">10</span><span class="lp-name">SONOMAMA（インフルエンサー育成LP）</span><span class="cost-badge">1,698万円/月</span></div>
+      <div class="lp-meta"><span class="tag genre">フリーランス</span><span class="tag info">広告5本</span></div>
+      <div class="lp-reason"><strong>ここを見て:</strong> 受講生の声×実績×カリキュラムのテキスト大量だけど、背景色切り替え+余白でリズムを作ってる。</div>
+    </div>
+  </div>
+</div>
+
+<div class="lp-card" data-tags="転職" data-url="https://next.rikunabi.com/" data-name="リクナビNEXT" onclick="openPreview(this)">
+  <div class="lp-card-inner">
+    <div class="lp-preview"><img src="https://image.thum.io/get/width/440/crop/320/https://next.rikunabi.com/" loading="lazy" onerror="this.style.display='none'"><div class="placeholder">&#128270;</div></div>
+    <div class="lp-content">
+      <div class="top-row"><span class="rank">11</span><span class="lp-name">リクナビNEXT</span><span class="cost-badge">1,627万円/月</span></div>
+      <div class="lp-meta"><span class="tag genre">転職</span><span class="tag info">広告2本</span></div>
+      <div class="lp-reason"><strong>ここを見て:</strong> 検索UI×コンテンツの情報設計。カテゴリタグ・フィルターの使い方が参考になる。</div>
+    </div>
+  </div>
+</div>
+
+<div class="lp-card" data-tags="求人" data-url="https://lp.sokuwork.com/" data-name="ソクワーク" onclick="openPreview(this)">
+  <div class="lp-card-inner">
+    <div class="lp-preview"><img src="https://image.thum.io/get/width/440/crop/320/https://lp.sokuwork.com/" loading="lazy" onerror="this.style.display='none'"><div class="placeholder">&#9889;</div></div>
+    <div class="lp-content">
+      <div class="top-row"><span class="rank">12</span><span class="lp-name">ソクワーク</span><span class="cost-badge">1,080万円/月</span></div>
+      <div class="lp-meta"><span class="tag genre">求人</span></div>
+      <div class="lp-reason"><strong>ここを見て:</strong> アイコン+短文でシンプルに処理。少ないテキストで伝える引き算のデザイン。</div>
+    </div>
+  </div>
+</div>
+
+<div class="lp-card" data-tags="求人 記事LP" data-url="https://jobhouse.jp/factory/articles" data-name="ジョブハウス工場（記事LP）" onclick="openPreview(this)">
+  <div class="lp-card-inner">
+    <div class="lp-preview"><img src="https://image.thum.io/get/width/440/crop/320/https://jobhouse.jp/factory/articles" loading="lazy" onerror="this.style.display='none'"><div class="placeholder">&#128196;</div></div>
+    <div class="lp-content">
+      <div class="top-row"><span class="rank">13</span><span class="lp-name">ジョブハウス工場（記事LP）</span><span class="cost-badge">1,030万円/月</span></div>
+      <div class="lp-meta"><span class="tag genre">求人</span><span class="tag type">記事LP</span></div>
+      <div class="lp-reason"><strong>ここを見て:</strong> 記事LP型。テキスト多い記事形式でも読ませる設計。見出し階層・CTAの挟み方が参考になる！</div>
+    </div>
+  </div>
+</div>
+
+<div class="lp-card" data-tags="求人" data-url="https://www.miuraz.co.jp/saiyo" data-name="三浦工業 採用サイト" onclick="openPreview(this)">
+  <div class="lp-card-inner">
+    <div class="lp-preview"><img src="https://image.thum.io/get/width/440/crop/320/https://www.miuraz.co.jp/saiyo" loading="lazy" onerror="this.style.display='none'"><div class="placeholder">&#127981;</div></div>
+    <div class="lp-content">
+      <div class="top-row"><span class="rank">14</span><span class="lp-name">三浦工業 新卒採用</span><span class="cost-badge">909万円/月</span></div>
+      <div class="lp-meta"><span class="tag genre">求人</span><span class="tag info">広告3本</span></div>
+      <div class="lp-reason"><strong>ここを見て:</strong> BtoB企業の採用LP。堅実な企業イメージ×テキスト多めの社風紹介。信頼感のあるテキストデザイン。</div>
+    </div>
+  </div>
+</div>
+
+<div class="lp-card" data-tags="転職" data-url="https://www.jac-recruitment.jp/entry/02/org-04" data-name="JACリクルートメント" onclick="openPreview(this)">
+  <div class="lp-card-inner">
+    <div class="lp-preview"><img src="https://image.thum.io/get/width/440/crop/320/https://www.jac-recruitment.jp/entry/02/org-04" loading="lazy" onerror="this.style.display='none'"><div class="placeholder">&#128142;</div></div>
+    <div class="lp-content">
+      <div class="top-row"><span class="rank">15</span><span class="lp-name">JACリクルートメント</span><span class="cost-badge">777万円/月</span></div>
+      <div class="lp-meta"><span class="tag genre">転職</span></div>
+      <div class="lp-reason"><strong>ここを見て:</strong> ハイクラス転職LP。高級感のあるトーン×テキスト量。ターゲットに合わせたフォント・色使い。</div>
+    </div>
+  </div>
+</div>
+
+<h2 class="section-title"><span class="emoji">&#128142;</span> 16〜30位 — ジャンル別パターン</h2>
+
+<div class="lp-card" data-tags="スクール" data-url="https://onmt-mt.com/present/lp01/yt" data-name="BIT 副業講座" onclick="openPreview(this)">
+  <div class="lp-card-inner">
+    <div class="lp-preview"><img src="https://image.thum.io/get/width/440/crop/320/https://onmt-mt.com/present/lp01/yt" loading="lazy" onerror="this.style.display='none'"><div class="placeholder">&#128218;</div></div>
+    <div class="lp-content">
+      <div class="top-row"><span class="rank">16</span><span class="lp-name">BIT 副業ノウハウ講座</span><span class="cost-badge">732万円/月</span></div>
+      <div class="lp-meta"><span class="tag genre">スクール</span></div>
+      <div class="lp-reason"><strong>ここを見て:</strong> テキスト超大量だけどハイライト・装飾・色分けで読ませる。テキスト密度MAXの設計参考。</div>
+    </div>
+  </div>
+</div>
+
+<div class="lp-card" data-tags="求人" data-url="https://www.baitoru.com" data-name="バイトル" onclick="openPreview(this)">
+  <div class="lp-card-inner">
+    <div class="lp-preview"><img src="https://image.thum.io/get/width/440/crop/320/https://www.baitoru.com" loading="lazy" onerror="this.style.display='none'"><div class="placeholder">&#128270;</div></div>
+    <div class="lp-content">
+      <div class="top-row"><span class="rank">17</span><span class="lp-name">バイトル</span><span class="cost-badge">587万円/月</span></div>
+      <div class="lp-meta"><span class="tag genre">求人</span></div>
+      <div class="lp-reason"><strong>ここを見て:</strong> 大量情報をカテゴリ×タブで整理。UIコンポーネントの使い方が参考になる。</div>
+    </div>
+  </div>
+</div>
+
+<div class="lp-card" data-tags="スクール" data-url="https://liginc.co.jp/studioueno/graphic" data-name="デジハリ by LIG（グラフィック）" onclick="openPreview(this)">
+  <div class="lp-card-inner">
+    <div class="lp-preview"><img src="https://image.thum.io/get/width/440/crop/320/https://liginc.co.jp/studioueno/graphic" loading="lazy" onerror="this.style.display='none'"><div class="placeholder">&#127912;</div></div>
+    <div class="lp-content">
+      <div class="top-row"><span class="rank">18</span><span class="lp-name">デジハリ by LIG（グラフィック）</span><span class="cost-badge">473万円/月</span></div>
+      <div class="lp-meta"><span class="tag genre">スクール</span></div>
+      <div class="lp-reason"><strong>ここを見て:</strong> 3位と同じLIGクオリティ。コース詳細の大量テキストを美しくレイアウト。</div>
+    </div>
+  </div>
+</div>
+
+<div class="lp-card" data-tags="求人" data-url="https://timee.co.jp" data-name="タイミー" onclick="openPreview(this)">
+  <div class="lp-card-inner">
+    <div class="lp-preview"><img src="https://image.thum.io/get/width/440/crop/320/https://timee.co.jp" loading="lazy" onerror="this.style.display='none'"><div class="placeholder">&#9200;</div></div>
+    <div class="lp-content">
+      <div class="top-row"><span class="rank">19</span><span class="lp-name">タイミー</span><span class="cost-badge">403万円/月</span></div>
+      <div class="lp-meta"><span class="tag genre">求人</span><span class="tag info">広告3本</span></div>
+      <div class="lp-reason"><strong>ここを見て:</strong> モダンでミニマル。テキスト少なめ×ビジュアル中心の引き算設計。</div>
+    </div>
+  </div>
+</div>
+
+<div class="lp-card" data-tags="求人" data-url="https://honda-jobinfo.jp/suzuka/g" data-name="HONDA 期間従業員" onclick="openPreview(this)">
+  <div class="lp-card-inner">
+    <div class="lp-preview"><img src="https://image.thum.io/get/width/440/crop/320/https://honda-jobinfo.jp/suzuka/g" loading="lazy" onerror="this.style.display='none'"><div class="placeholder">&#128663;</div></div>
+    <div class="lp-content">
+      <div class="top-row"><span class="rank">20</span><span class="lp-name">HONDA 期間従業員募集</span><span class="cost-badge">366万円/月</span></div>
+      <div class="lp-meta"><span class="tag genre">求人</span></div>
+      <div class="lp-reason"><strong>ここを見て:</strong> 条件・待遇の大量テキストを表組み+アイコンで処理。堅実だが読みやすい。</div>
+    </div>
+  </div>
+</div>
+
+<div class="lp-card" data-tags="フリーランス スクール" data-url="https://www.brain-marks.com/mapschool/f/ss" data-name="ブレインマークス" onclick="openPreview(this)">
+  <div class="lp-card-inner">
+    <div class="lp-preview"><img src="https://image.thum.io/get/width/440/crop/320/https://www.brain-marks.com/mapschool/f/ss" loading="lazy" onerror="this.style.display='none'"><div class="placeholder">&#129504;</div></div>
+    <div class="lp-content">
+      <div class="top-row"><span class="rank">21</span><span class="lp-name">ブレインマークス 経営講座</span><span class="cost-badge">338万円/月</span></div>
+      <div class="lp-meta"><span class="tag genre">フリーランス</span><span class="tag info">広告3本</span></div>
+      <div class="lp-reason"><strong>ここを見て:</strong> 権威性×実績×ストーリーの長文LP。テキスト密度高いけど階層設計で読ませる。</div>
+    </div>
+  </div>
+</div>
+
+<div class="lp-card" data-tags="求人" data-url="https://www.abeam.com/jp/ja/recruit" data-name="ABeam Consulting" onclick="openPreview(this)">
+  <div class="lp-card-inner">
+    <div class="lp-preview"><img src="https://image.thum.io/get/width/440/crop/320/https://www.abeam.com/jp/ja/recruit" loading="lazy" onerror="this.style.display='none'"><div class="placeholder">&#128188;</div></div>
+    <div class="lp-content">
+      <div class="top-row"><span class="rank">22</span><span class="lp-name">ABeam Consulting 採用</span><span class="cost-badge">287万円/月</span></div>
+      <div class="lp-meta"><span class="tag genre">求人</span></div>
+      <div class="lp-reason"><strong>ここを見て:</strong> コンサルファームの洗練されたデザイン×高密度テキスト。ハイクラスのデザイントーン。</div>
+    </div>
+  </div>
+</div>
+
+<div class="lp-card" data-tags="フリーランス スクール" data-url="https://webskill.jp/lstelp3_1websuki_fd" data-name="Websuki" onclick="openPreview(this)">
+  <div class="lp-card-inner">
+    <div class="lp-preview"><img src="https://image.thum.io/get/width/440/crop/320/https://webskill.jp/lstelp3_1websuki_fd" loading="lazy" onerror="this.style.display='none'"><div class="placeholder">&#128187;</div></div>
+    <div class="lp-content">
+      <div class="top-row"><span class="rank">23</span><span class="lp-name">Websuki 無料レクチャー</span><span class="cost-badge">247万円/月</span></div>
+      <div class="lp-meta"><span class="tag genre">フリーランス</span><span class="tag info">広告2本</span></div>
+      <div class="lp-reason"><strong>ここを見て:</strong> 受講の流れ×カリキュラム×受講生の声。テキスト多めのセクション分割パターン。</div>
+    </div>
+  </div>
+</div>
+
+<div class="lp-card" data-tags="フリーランス" data-url="https://www.rakurakuseisan.jp/lp/display/index.php" data-name="楽楽精算" onclick="openPreview(this)">
+  <div class="lp-card-inner">
+    <div class="lp-preview"><img src="https://image.thum.io/get/width/440/crop/320/https://www.rakurakuseisan.jp/lp/display/index.php" loading="lazy" onerror="this.style.display='none'"><div class="placeholder">&#128202;</div></div>
+    <div class="lp-content">
+      <div class="top-row"><span class="rank">24</span><span class="lp-name">楽楽精算</span><span class="cost-badge">178万円/月</span></div>
+      <div class="lp-meta"><span class="tag genre">BtoB SaaS</span><span class="tag info">広告3本</span></div>
+      <div class="lp-reason"><strong>ここを見て:</strong> 機能説明の大量テキストをイラスト×ステップで処理。テキスト→図解変換の参考に！</div>
+    </div>
+  </div>
+</div>
+
+<div class="lp-card" data-tags="スクール" data-url="https://school.dhw.co.jp/p/cggym_gameeffects" data-name="デジハリ CGジム" onclick="openPreview(this)">
+  <div class="lp-card-inner">
+    <div class="lp-preview"><img src="https://image.thum.io/get/width/440/crop/320/https://school.dhw.co.jp/p/cggym_gameeffects" loading="lazy" onerror="this.style.display='none'"><div class="placeholder">&#127918;</div></div>
+    <div class="lp-content">
+      <div class="top-row"><span class="rank">25</span><span class="lp-name">デジハリ CGジム</span><span class="cost-badge">176万円/月</span></div>
+      <div class="lp-meta"><span class="tag genre">スクール</span><span class="tag info">広告2本</span></div>
+      <div class="lp-reason"><strong>ここを見て:</strong> CG/ゲーム特化。専門カリキュラムの大量テキストをビジュアルで緩和する設計。</div>
+    </div>
+  </div>
+</div>
+
+<div class="lp-card" data-tags="フリーランス 記事LP" data-url="https://skimama.jp/magazine/hisyo-google-demand3-33" data-name="skimama 記事LP" onclick="openPreview(this)">
+  <div class="lp-card-inner">
+    <div class="lp-preview"><img src="https://image.thum.io/get/width/440/crop/320/https://skimama.jp/magazine/hisyo-google-demand3-33" loading="lazy" onerror="this.style.display='none'"><div class="placeholder">&#128221;</div></div>
+    <div class="lp-content">
+      <div class="top-row"><span class="rank">26</span><span class="lp-name">skimama オンライン秘書</span><span class="cost-badge">171万円/月</span></div>
+      <div class="lp-meta"><span class="tag genre">フリーランス</span><span class="tag type">記事LP</span></div>
+      <div class="lp-reason"><strong>ここを見て:</strong> ブログ風の読みやすいテキストデザイン。長文コンテンツの行間・段落設計が参考になる。</div>
+    </div>
+  </div>
+</div>
+
+<div class="lp-card" data-tags="フリーランス スクール" data-url="https://remolabo.site/LP15/house/yt" data-name="リモラボ" onclick="openPreview(this)">
+  <div class="lp-card-inner">
+    <div class="lp-preview"><img src="https://image.thum.io/get/width/440/crop/320/https://remolabo.site/LP15/house/yt" loading="lazy" onerror="this.style.display='none'"><div class="placeholder">&#127968;</div></div>
+    <div class="lp-content">
+      <div class="top-row"><span class="rank">27</span><span class="lp-name">リモラボ</span><span class="cost-badge">125万円/月</span></div>
+      <div class="lp-meta"><span class="tag genre">フリーランス</span></div>
+      <div class="lp-reason"><strong>ここを見て:</strong> テキスト×体験談×数字の組み合わせ。温かみのあるデザイントーン。</div>
+    </div>
+  </div>
+</div>
+
+<h2 class="section-title"><span class="emoji">&#127775;</span> BONUS — キャリア系スクールのベストLP</h2>
+
+<div class="lp-card" data-tags="転職 スクール アンケートLP" data-url="https://careerdrive.jp/lp/05c/" data-name="キャリドラ" onclick="openPreview(this)">
+  <div class="lp-card-inner">
+    <div class="lp-preview"><img src="https://image.thum.io/get/width/440/crop/320/https://careerdrive.jp/lp/05c/" loading="lazy" onerror="this.style.display='none'"><div class="placeholder">&#128171;</div></div>
+    <div class="lp-content">
+      <div class="top-row"><span class="rank" style="color:var(--pink-dark)">B1</span><span class="lp-name">キャリドラ（アンケートLP）</span><span class="cost-badge">5,252件出稿</span></div>
+      <div class="lp-meta"><span class="tag genre">転職</span><span class="tag type">アンケートLP</span></div>
+      <div class="lp-reason"><strong>ここを見て:</strong> アンケート→診断結果→サービス紹介の流れ。テキスト多い後半を「診断結果」で読ませる。A/Bテスト(/05c, /05ab, /05ad)も見てみて！</div>
+    </div>
+  </div>
+</div>
+
+<div class="lp-card" data-tags="スクール" data-url="https://tech-camp.in/lps/skill_college" data-name="テックキャンプ" onclick="openPreview(this)">
+  <div class="lp-card-inner">
+    <div class="lp-preview"><img src="https://image.thum.io/get/width/440/crop/320/https://tech-camp.in/lps/skill_college" loading="lazy" onerror="this.style.display='none'"><div class="placeholder">&#128187;</div></div>
+    <div class="lp-content">
+      <div class="top-row"><span class="rank" style="color:var(--pink-dark)">B2</span><span class="lp-name">テックキャンプ</span><span class="cost-badge">213件出稿</span></div>
+      <div class="lp-meta"><span class="tag genre">スクール</span></div>
+      <div class="lp-reason"><strong>ここを見て:</strong> プログラミングスクール王道LP。カリキュラム・料金・受講生の声の大量テキストを背景色切り替え+数字ハイライトで処理。テキスト多めLPの教科書！</div>
+    </div>
+  </div>
+</div>
+
+<div class="lp-card" data-tags="スクール" data-url="https://lp.web-camp.io/commit/lp/jobchange10/" data-name="DMM WEBCAMP" onclick="openPreview(this)">
+  <div class="lp-card-inner">
+    <div class="lp-preview"><img src="https://image.thum.io/get/width/440/crop/320/https://lp.web-camp.io/commit/lp/jobchange10/" loading="lazy" onerror="this.style.display='none'"><div class="placeholder">&#127891;</div></div>
+    <div class="lp-content">
+      <div class="top-row"><span class="rank" style="color:var(--pink-dark)">B3</span><span class="lp-name">DMM WEBCAMP（転職コース）</span><span class="cost-badge">586件出稿</span></div>
+      <div class="lp-meta"><span class="tag genre">スクール</span></div>
+      <div class="lp-reason"><strong>ここを見て:</strong> 料金・保証・カリキュラムの大量情報を「比較表」「ステップ」「折りたたみ」で整理。テキスト→UI化のお手本！</div>
+    </div>
+  </div>
+</div>
+
+<div class="lp-card" data-tags="転職 記事LP フリーランス" data-url="https://career-free1.com/fb/18142-2/" data-name="キャリフリ（記事LP）" onclick="openPreview(this)">
+  <div class="lp-card-inner">
+    <div class="lp-preview"><img src="https://image.thum.io/get/width/440/crop/320/https://career-free1.com/fb/18142-2/" loading="lazy" onerror="this.style.display='none'"><div class="placeholder">&#128221;</div></div>
+    <div class="lp-content">
+      <div class="top-row"><span class="rank" style="color:var(--pink-dark)">B4</span><span class="lp-name">キャリフリ（記事LP）</span><span class="cost-badge">854件出稿</span></div>
+      <div class="lp-meta"><span class="tag genre">転職</span><span class="tag type">記事LP</span><span class="tag info">9パターンあり</span></div>
+      <div class="lp-reason"><strong>ここを見て:</strong> 記事LP型キャリア支援。体験談ストーリーで大量テキストを読ませる。9パターンのA/Bテストも参考になる！</div>
+    </div>
+  </div>
+</div>
+
+<div class="lp-card" data-tags="フリーランス スクール アンケートLP" data-url="https://webfree-lp.com/house-lp30a/" data-name="ウェブフリ" onclick="openPreview(this)">
+  <div class="lp-card-inner">
+    <div class="lp-preview"><img src="https://image.thum.io/get/width/440/crop/320/https://webfree-lp.com/house-lp30a/" loading="lazy" onerror="this.style.display='none'"><div class="placeholder">&#128187;</div></div>
+    <div class="lp-content">
+      <div class="top-row"><span class="rank" style="color:var(--pink-dark)">B5</span><span class="lp-name">ウェブフリ（アンケートLP）</span><span class="cost-badge">出稿多数</span></div>
+      <div class="lp-meta"><span class="tag genre">フリーランス</span><span class="tag type">アンケートLP</span></div>
+      <div class="lp-reason"><strong>ここを見て:</strong> 診断→カリキュラム紹介の流れ。テキスト多めのカリキュラム説明をステップ形式で処理。</div>
+    </div>
+  </div>
+</div>
+
+<div class="lp-card" data-tags="スクール フリーランス" data-url="https://shelikes.jp/landing_pages/likes_dream/02/" data-name="SHElikes" onclick="openPreview(this)">
+  <div class="lp-card-inner">
+    <div class="lp-preview"><img src="https://image.thum.io/get/width/440/crop/320/https://shelikes.jp/landing_pages/likes_dream/02/" loading="lazy" onerror="this.style.display='none'"><div class="placeholder">&#128171;</div></div>
+    <div class="lp-content">
+      <div class="top-row"><span class="rank" style="color:var(--pink-dark)">B6</span><span class="lp-name">SHElikes</span><span class="cost-badge">出稿中</span></div>
+      <div class="lp-meta"><span class="tag genre">スクール</span><span class="tag info">女性特化</span></div>
+      <div class="lp-reason"><strong>ここを見て:</strong> パステルカラー×丸みのあるUIでテキストの圧迫感を軽減！柔らかいトーンのテキストデザインが秀逸。</div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<div class="container">
+  <div class="tips-section">
+    <h2>&#128161; テキスト多めLPの設計パターンまとめ</h2>
+
+    <div class="tip-item">
+      <h3>1. 情報設計 — テキストを「読む」→「見る」に変える</h3>
+      <p>数字は2倍サイズで強調 / 3つの特徴はアイコン+短文カード / 比較は表組み / 手順はステップUI / FAQは折りたたみ</p>
+    </div>
+    <div class="tip-item">
+      <h3>2. 余白とリズム — セクション間に「息継ぎ」を</h3>
+      <p>背景色を2-3色交互に / セクション間余白80-120px / 段落間は行の1.5倍 / 1行35-45文字が読みやすい</p>
+    </div>
+    <div class="tip-item">
+      <h3>3. CTA設計 — テキストの「区切り」に自然に挟む</h3>
+      <p>3-4セクションごとにCTA / CTAの前に「まとめ1文」/ ボタン上下に余白多め / 同じCTAでも文言を変える</p>
+    </div>
+    <div class="tip-item">
+      <h3>4. 記事LP — 読み物として成立させる</h3>
+      <p>リード文で結論先出し / 体験談は「」で人間味 / 写真を2-3段落ごとに / 見出しでスキャンリーディング対応</p>
+    </div>
+    <div class="tip-item">
+      <h3>5. タイポグラフィ — フォントで読みやすさを制御</h3>
+      <p>本文16-18px / 見出しは本文の1.5-2倍 / 行間1.7-2.0 / 太字は1セクション2-3箇所 / 色変えは1色のみ</p>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <p>Data: DPro MCP（直近30日間の推定広告費ランキング）</p>
+  <p>Made by AIパク 2号 / 2026-03-02</p>
+  <p class="love">ぎいちゃん、テキスト多めセクションのデザイン一緒に最高にしよう！&#10024;</p>
+</div>
+
+<script>
+function filterAll() {
+  document.querySelectorAll('.lp-card').forEach(c => c.style.display = '');
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector('.filter-btn').classList.add('active');
+}
+function filterTag(tag) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  document.querySelectorAll('.lp-card').forEach(c => {
+    const tags = c.dataset.tags || '';
+    c.style.display = tags.includes(tag) ? '' : 'none';
+  });
+}
+function openPreview(card) {
+  const url = card.dataset.url;
+  const name = card.dataset.name;
+  document.getElementById('modal-name').textContent = name;
+  document.getElementById('modal-link').href = url;
+  document.getElementById('modal-iframe').src = url;
+  document.getElementById('modal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(e) {
+  if (e && e.target !== e.currentTarget) return;
+  document.getElementById('modal').classList.remove('active');
+  document.getElementById('modal-iframe').src = 'about:blank';
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+</div><!-- /main-content -->
+</body>
+</html>
